@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Form</title>
+</head>
+
+<body>
+
+<h2>Employee Registration</h2>
+
+<form id="empForm">
+
+    Employee ID:<br>
+    <input type="text" id="id"><br>
+
+    Name:<br>
+    <input type="text" id="name"><br>
+
+    Email:<br>
+    <input type="text" id="email"><br>
+
+    Location:<br>
+    <input type="text" id="location"><br><br>
+
+    <button type="button" onclick="saveEmployee()">Submit</button>
+
+</form>
+
+<script>
+
+    function saveEmployee(){
+
+    let emp = {
+    employeeId: document.getElementById("id").value,
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    location: document.getElementById("location").value
+    }
+
+    fetch("http://localhost:8080/employees",{
+
+    method:"POST",
+    headers:{
+    "Content-Type":"application/json"
+    },
+    body: JSON.stringify(emp)
+
+    })
+    .then(res => res.json())
+    .then(data => alert("Employee Saved"))
+
+    }
+
+</script>
+
+</body>
+</html>
